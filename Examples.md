@@ -105,7 +105,10 @@ GPT-2 works on bytes. A code point in the basic Devanagari block takes 3 bytes i
 | | Count |
 |---|---|
 | Total Unicode code points (including spaces) | 113 |
+| Non-whitespace Unicode code points | 96 |
 | UTF-8 bytes | 301 |
 | GPT-2 tokens | 182 |
 | mBERT tokens | 42 |
 | XLM-R tokens | 26 |
+
+GPT-2 used 182 tokens for a sentence that is 301 bytes long, so it averaged about 0.6 tokens per byte. That is well below one token per byte, so GPT-2 does merge some byte sequences, but it still used about 7 times as many tokens as XLM-R (26) and about 4 times as many as mBERT (42) on the same sentence. I only checked one sentence, and I chose it because GPT-2 split it into many tokens, so I can't say how typical this is. The check across all 1,012 sentences is on the [Results](Results) page.
