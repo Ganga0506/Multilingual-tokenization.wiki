@@ -4,7 +4,7 @@
 
 A language model doesn't read letters or words. It reads a list of numbers, where each number stands for a piece of text called a token. A **tokenizer** is the part that splits text into pieces and turns each piece into a number. A common word like "the" might be one token. A rare word might be split into several.
 
-This matters for three practical reasons:
+This matters for three reasons:
 
 - Models have a limit on how many tokens fit in one go (the context window).
 - Longer token sequences take more computation. In a standard transformer, the cost of attention grows faster than the length of the input.
