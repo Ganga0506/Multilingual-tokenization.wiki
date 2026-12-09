@@ -7,9 +7,3 @@ My first version of this project was much bigger. I kept it in the repo's `outpu
 **Languages.** The bigger run also had Spanish, Bengali, Tamil, and Urdu. I kept Marathi (same script as Hindi) and German (close to English) because those two let me start separating "script" from "language." Tamil also had too few Tatoeba pairs to use (356, with 500 as my cutoff).
 
 **Tatoeba.** The bigger run had Tatoeba for six language pairs. The main report only has English–Hindi, as one check that the FLORES pattern holds on casual text.
-
-**What the appendix showed.** In the earlier run, the newer o200k_base needed about 1.59 times as many tokens for Hindi and BLOOM about 1.29 times, both much closer to English than GPT-2. These two tokenizers used fewer tokens for Hindi on this sample. I haven't explained why.
-
-**One honest note.** The appendix was made with an earlier version of my notebook, so the current notebook doesn't reproduce it. The numbers are in `outputs/full/`, but I can't regenerate them with the current code.
-
-**Never included.** The Llama 3 and Gemma tokenizers need a login, so I left them out.
