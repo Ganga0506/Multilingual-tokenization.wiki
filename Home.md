@@ -1,6 +1,6 @@
 # Exploring Multilingual Tokenization: English and Hindi
 
-This is my Honors project for LING3000 (Introduction to Computational Linguistics). Before a language model reads any text, it chops the text into small pieces called **tokens**. Models can only handle so many tokens at once, and many services charge per token. So it matters if one language needs a lot more tokens than another to say the same thing.
+This is my Honors project for LING3000. Before a language model reads any text, it chops the text into small pieces called **tokens**. Models can only handle so many tokens at once, and many services charge per token. So it matters if one language needs a lot more tokens than another to say the same thing.
 
 I started with three questions:
 
