@@ -1,6 +1,6 @@
 # Examples
 
-Numbers are easier to trust when I can see them. For each dataset I picked a short example where GPT-2 used many more tokens for Hindi than for its English partner. I chose them on purpose to show a big difference, so they are illustrations, not typical sentences. They show token counts only, not how well a model would understand the sentence or what it would cost.
+For each dataset I picked a short example where GPT-2 used many more tokens for Hindi than for its English partner. I chose them on purpose to show a big difference, so they are illustrations, not typical sentences. They show token counts only, not how well a model would understand the sentence or what it would cost.
 
 ## FLORES-200 example
 
