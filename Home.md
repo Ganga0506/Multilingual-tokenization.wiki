@@ -20,7 +20,8 @@ I only describe what I measured. I don't claim to know exactly what causes each 
 
 - [Background](Background): what tokenization is, the three methods, Devanagari, and the research I read
 - [Methods](Methods): the data, the tokenizers, and what I measured
-- [Results](Results): the charts, with what I see, why it might happen, and what I can't conclude
+- [Code](Code): what my notebook does, section by section
+- [Results](Results): the charts, explained one at a time
 - [Examples](Examples): one sentence split up token by token
 - [What I Left Out](What-I-Left-Out): the bigger run I trimmed, and why
 - [Limitations](Limitations)
