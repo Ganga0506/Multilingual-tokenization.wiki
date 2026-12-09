@@ -40,5 +40,3 @@ The two baselines are there to show whether Hindi is just longer text. Whitespac
 - **Unknown-token rate:** how often a tokenizer gives up and uses an "unknown" token, where that applies.
 
 Token counts leave out the special start and end markers that tokenizers add automatically.
-
-This is exploratory. I did no hypothesis tests. I just counted and compared.
