@@ -37,7 +37,7 @@ Two other things about Hindi matter for my project:
 
 ## What other researchers have found
 
-I read about these papers to understand where my small project fits. I describe each in one line, in my own words.
+I read about these papers to understand where my project fits. 
 
 - Sennrich et al. (2016) brought BPE into machine translation so models could handle rare words.
 - Kudo (2018) introduced the unigram approach, and Kudo & Richardson (2018) released SentencePiece.
