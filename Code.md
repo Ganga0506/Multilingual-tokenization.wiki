@@ -14,15 +14,15 @@ The basic idea is simple. I take a set of sentences, split each one with several
 
 ## 2. Data
 
-**FLORES-200.** I load the `devtest` part, which has 1,012 sentences. The same sentences exist in every language, so row 17 in English is the translation of row 17 in Hindi. I keep that row number as a `pair_id`. I check that every language I want is in the data, and I drop any row where a language is missing (none were).
+**FLORES-200.** I load the `devtest` part, which has 1,012 sentences. I keep the zero-based original `devtest` row index as `pair_id` to match each translation to English. I check that every language I want is in the data, and I drop any row where a language is missing (none were).
 
-**Cleaning.** I apply Unicode NFC to every sentence. Some characters can be stored in more than one way even though they look identical. NFC puts canonically equivalent character sequences in the same form before I count them. I don't change capital letters or punctuation.
+**Cleaning.** I apply Unicode NFC to every sentence. Some text looks the same even when it is stored as different sequences of code points. NFC puts canonically equivalent sequences in the same form before I count them. I don't change capital letters or punctuation.
 
 **Tatoeba.** This one was harder to load. I first tried two Hugging Face versions. One needed a login and the other uses a loading script that my library version doesn't support. So the notebook falls back to the public Helsinki-NLP v2023-09-26 test file on GitHub. The code tries each source in turn and keeps a note of which ones failed.
 
-Tatoeba rows are English–Hindi pairs. I apply NFC, drop blank rows and exact duplicate pairs, and then randomly pick 1,000 pairs with seed 42. I also keep the original row numbers so the sample can be checked later.
+Tatoeba rows are English–Hindi pairs. I normalize the text with NFC, drop blank pairs, and remove exact English–Hindi duplicates. A language pair needs at least 500 usable rows. I keep all eligible rows up to 1,000, or sample 1,000 with seed 42 if there are more. For this test split, IDs have the form `eng-hin:test:<row index>`.
 
-**Romanized Hindi.** I make a second copy of every Hindi sentence written in Latin letters, using the `indic-transliteration` library with the IAST scheme. This runs on both datasets. Each romanized sentence keeps the same English partner as its Devanagari version, so the two can be compared directly. The notebook prints a few before-and-after rows so I can see that it worked.
+**Hindi (romanized, rule-based).** I make a second copy of every Hindi sentence written in Latin letters, using the `indic-transliteration` library with the IAST scheme. This runs on both datasets. Each romanized sentence keeps the same English partner as its Devanagari version, so the two can be compared directly. The notebook prints a few before-and-after rows so I can see that it worked.
 
 ## 3. Tokenizers
 
@@ -45,9 +45,9 @@ This is the part that does the measuring. For every sentence, in every language,
 - the average tokens per sentence,
 - the average tokens per whitespace word,
 - the **ratio to English**, and
-- the unknown-token rate for the tokenizers that use that measure.
+- the unknown-token rate. I calculate the unknown-token rate as 100 × total unknown tokens ÷ total tokens within each group. I report it for mBERT and XLM-R, including measured zeros. It is blank for GPT-2 and the two baselines, or when there are no tokens to divide by.
 
-**How the ratio is calculated.** For one sentence and one tokenizer, I divide the Hindi (or Marathi, or German) token count by the English count for the same sentence. Then I average those ratios over all sentences. On FLORES, "the same sentence" means the same `pair_id`. On Tatoeba, it means the English partner in the same pair. The datasets have different English reference sentences, and some of the Tatoeba references repeat. The ratios compare each Hindi sentence with its own English partner.
+**How the ratio is calculated.** For one sentence and one tokenizer, I divide the Hindi (or Marathi, or German) token count by the English count for the same sentence. I export the mean and median of the per-sentence ratios and plot only the mean. On FLORES, "the same sentence" means the same `pair_id`. On Tatoeba, it means the English partner in the same pair. The datasets have different English reference sentences, and some of the Tatoeba references repeat. The ratios compare each Hindi sentence with its own English partner.
 
 Averaging per-sentence ratios is not the same as dividing two averages, so the ratio charts can differ slightly from dividing the tokens-per-sentence numbers. For example, 198.31 / 26.72 is about 7.42 for GPT-2 on Hindi, and the chart shows a mean of 7.51 for the paired ratios.
 
@@ -55,7 +55,7 @@ The notebook saves the summary tables as CSV files and as one Markdown file in `
 
 ## 5. Charts
 
-The notebook draws and saves five charts: three ratio charts (Hindi, Marathi and German; Hindi in two scripts; Hindi on FLORES vs. Tatoeba) and two bar charts of raw averages (per sentence and per word). I gave each language a different colour *and* a different shape or pattern, so the charts don't depend on colour alone. The ratio charts use a log scale. Chart-by-chart explanations are on the [Results](Results) page.
+The notebook draws and saves five charts: three ratio charts (Hindi, Marathi and German; Hindi in two scripts; Hindi on FLORES vs. Tatoeba) and two bar charts of raw averages (per sentence and per word). I used different markers and patterns in each chart, so the charts don't depend on colour alone: languages in the main ratio chart, the two forms of Hindi in the romanization chart, the datasets in the FLORES vs. Tatoeba chart, and colours plus hatch patterns in the two bar charts. The ratio charts use a log scale. Chart-by-chart explanations are on the [Results](Results) page.
 
 ## 6. Notes
 

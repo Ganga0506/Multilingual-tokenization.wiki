@@ -100,11 +100,11 @@ Pair ID `eng-hin:test:1126`.
 
 ## A byte check
 
-GPT-2 works on bytes. A Devanagari character takes 3 bytes in UTF-8 and an English letter takes 1. The table uses the full FLORES Hindi example above, including spaces and punctuation.
+GPT-2 works on bytes. A code point in the basic Devanagari block takes 3 bytes in UTF-8. ASCII letters take 1 byte. The table uses the full FLORES Hindi example above, including spaces and punctuation.
 
 | | Count |
 |---|---|
-| Characters (Unicode code points, including spaces) | 113 |
+| Total Unicode code points (including spaces) | 113 |
 | UTF-8 bytes | 301 |
 | GPT-2 tokens | 182 |
 | mBERT tokens | 42 |

@@ -16,7 +16,7 @@ So if a language needs more tokens for the same meaning, its speakers get less t
 
 All three methods learn a vocabulary of pieces from a big pile of text. They differ in how they pick the pieces.
 
-**BPE (byte-pair encoding).** Start with the smallest units (characters, or in GPT-2's case, raw bytes). Look for the pair of neighbouring units that appears most often, and merge it into one new unit. Repeat until the vocabulary is the size you want. Common sequences end up as single tokens, and rare ones stay split into smaller bits. GPT-2 uses a byte-level version, so it can write out any text, but only as bytes if it has to.
+**BPE (byte-pair encoding).** Start with the smallest units (such as Unicode code points or, for GPT-2, raw bytes). Look for the pair of neighbouring units that appears most often, and merge it into one new unit. Repeat until the vocabulary is the size you want. Common sequences end up as single tokens, and rare ones stay split into smaller bits. GPT-2 uses a byte-level version, so it can write out any text, but only as bytes if it has to.
 
 **WordPiece.** This is also built by merging, but the merges are chosen by how much they help a statistical model of the text, not just by raw frequency. When splitting a word, it greedily takes the longest piece in its vocabulary that fits, and marks the pieces that continue a word with `##`. BERT-style models use it.
 
@@ -48,7 +48,7 @@ I read about these papers to understand where my project fits.
 - Petrov et al. (2023) and Ahia et al. (2023) measured how much more some languages cost than others when they are tokenized, which is the question my project asks on a small scale.
 - NLLB Team (2022) is the project behind FLORES-200, my main dataset.
 
-My project is much smaller than those. I use two datasets and three real tokenizers, and I only count. But the question is the same one they ask.
+My project is much smaller than those. I use two datasets and three pretrained tokenizers, and I only count. But the question is the same one they ask.
 
 ## References
 
@@ -60,5 +60,5 @@ My project is much smaller than those. I use two datasets and three real tokeniz
 6. Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and Veselin Stoyanov (2020). [Unsupervised Cross-lingual Representation Learning at Scale](https://aclanthology.org/2020.acl-main.747/).
 7. Phillip Rust, Jonas Pfeiffer, Ivan Vulić, Sebastian Ruder, and Iryna Gurevych (2021). [How Good is Your Tokenizer? On the Monolingual Performance of Multilingual Language Models](https://aclanthology.org/2021.acl-long.243/).
 8. Aleksandar Petrov, Emanuele La Malfa, Philip Torr, and Adel Bibi (2023). [Language Model Tokenizers Introduce Unfairness Between Languages](https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html).
-9. Orevaoghene Ahia, Sachin Kumar, Hila Gonen, Jungo Kasai, David Mortensen, Noah Smith, and Yulia Tsvetkov (2023). [Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models](https://aclanthology.org/2023.emnlp-main.614/).
+9. Orevaoghene Ahia, Sachin Kumar, Hila Gonen, Jungo Kasai, David R. Mortensen, Noah A. Smith, and Yulia Tsvetkov (2023). [Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models](https://aclanthology.org/2023.emnlp-main.614/).
 10. NLLB Team, Marta R. Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume Wenzek, Al Youngblood, Bapi Akula, Loic Barrault, Gabriel Mejia Gonzalez, Prangthip Hansanti, John Hoffman, Semarley Jarrett, Kaushik Ram Sadagopan, Dirk Rowe, Shannon Spruit, Chau Tran, Pierre Andrews, Necip Fazil Ayan, Shruti Bhosale, Sergey Edunov, Angela Fan, Cynthia Gao, Vedanuj Goswami, Francisco Guzmán, Philipp Koehn, Alexandre Mourachko, Christophe Ropers, Safiyyah Saleem, Holger Schwenk, and Jeff Wang (2022). [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672).

@@ -10,9 +10,9 @@ I started with three questions:
 
 ## Short answers
 
-1. **It depends a lot.** On the same sentences, GPT-2's tokenizer needed about 7.5 times as many tokens for Hindi as for English. mBERT needed about 1.8 times as many, and XLM-R about 1.25 times.
-2. **Yes, the tokenizer matters.** The same Hindi sentences take anywhere from about 1.25 to 7.5 times as many tokens as their English translations across the pretrained tokenizers I tested.
-3. **Mostly.** Marathi (same script as Hindi) behaves a lot like Hindi. German uses fewer tokens relative to English than Hindi does for all three pretrained tokenizers. Romanization lowered the Hindi ratio for GPT-2 and raised it for mBERT and XLM-R. Casual sentences from Tatoeba gave a similar pattern to FLORES.
+1. **It depends a lot.** On the same sentences, GPT-2's tokenizer needed 7.51 times as many tokens for Hindi as for English. mBERT needed 1.79 times as many, and XLM-R 1.25 times.
+2. **Yes, the tokenizer matters.** The same Hindi sentences take anywhere from 1.25 to 7.51 times as many tokens as their English translations across the pretrained tokenizers I tested.
+3. **Mostly.** Marathi is close to Hindi across the three pretrained tokenizers. Both languages use Devanagari. German uses fewer tokens relative to English than Hindi does for all three pretrained tokenizers. Hindi (romanized, rule-based) had a lower ratio for GPT-2 and higher ratios for mBERT and XLM-R. Casual sentences from Tatoeba gave a similar pattern to FLORES.
 
 I only describe what I measured. I don't claim to know exactly what causes each difference, and the pages say where I can't tell.
 

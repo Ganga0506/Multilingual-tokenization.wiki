@@ -14,3 +14,5 @@ Open `multilingual_tokenization.ipynb` in Google Colab and run the code.
 **Tatoeba** sentences are credited to Tatoeba.org and its contributors under CC BY 2.0. Changes include selection of pairs, NFC normalization, removal of incomplete and duplicate pairs, sampling, and derivation of **Hindi (romanized, rule-based)**. [Tatoeba.org terms of use](https://tatoeba.org/en/terms_of_use) · [Challenge dataset card and license statement](https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt#licensing-information) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 
 Jörg Tiedemann. 2020. *The Tatoeba Translation Challenge – Realistic Data Sets for Low Resource and Multilingual MT*. In *Proceedings of the Fifth Conference on Machine Translation*, pages 1174–1182, Online. Association for Computational Linguistics. [ACL Anthology](https://aclanthology.org/2020.wmt-1.139/)
+
+Keep the applicable attribution and license with any redistributed sampled sentences or adapted excerpts.

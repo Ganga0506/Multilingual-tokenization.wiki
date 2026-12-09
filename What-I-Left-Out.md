@@ -6,4 +6,4 @@ My first version of this project was much bigger. I kept it in the repo's `outpu
 
 **Languages.** The bigger run also had Spanish, Bengali, Tamil, and Urdu. I kept Marathi (same script as Hindi) and German (close to English) because those two let me start separating "script" from "language." Tamil also had too few Tatoeba pairs to use (356, with 500 as my cutoff).
 
-**Tatoeba.** The bigger run had Tatoeba for six language pairs. The main report only has English–Hindi, as one check that the FLORES pattern holds on casual text.
+**Tatoeba.** The bigger run used 10 methods and eight original FLORES languages plus Hindi (romanized, rule-based). I screened seven Tatoeba pairs and used six. The main report only has English–Hindi, as one check that the FLORES pattern holds on casual text.
