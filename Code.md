@@ -60,7 +60,3 @@ The notebook draws and saves five charts: three ratio charts (Hindi, Marathi and
 ## 6. Notes
 
 The last section has the segmentation examples, a written summary of the main patterns, the limitations, and the cell that saves the tables.
-
-## What I checked
-
-When I narrowed the main report from seven methods to five, the AI coding agent reran the notebook and compared the new tables with the previous ones. Every retained data row matched exactly. The agent also checked that the chart labels were readable and nothing was cut off. I describe how I used AI in [Reproduce](Reproduce#how-i-made-this).
